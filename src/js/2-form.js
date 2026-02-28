@@ -6,6 +6,14 @@ let formData = {
   message: "",
 };
 
+const saved = localStorage.getItem(storageKey);
+
+if (saved) {
+    formData = JSON.parse(saved);
+
+    form.elements.email.value = formData.email;
+    form.elements.message.value = formData.message;
+}
 
 form.addEventListener("input", e => {
     if (!e.target.name) return;
@@ -16,15 +24,6 @@ form.addEventListener("input", e => {
     localStorage.setItem(storageKey, JSON.stringify(formData));
 });
 
-const saved = localStorage.getItem(storageKey);
-
-if (saved) {
-    formData = JSON.parse(saved);
-
-    form.elements.email.value = formData.email;
-    form.elements.message.value = formData.message;
-}
-
 form.addEventListener("submit", e => {
     if (form.elements.email.value !== "" && form.elements.message.value !== "") {
         e.preventDefault();
@@ -33,6 +32,7 @@ form.addEventListener("submit", e => {
         localStorage.removeItem(storageKey);
         form.reset();
     } else {
+        e.preventDefault();
         alert("Fill please all fields");
     }
 });
